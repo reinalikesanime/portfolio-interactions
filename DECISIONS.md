@@ -84,3 +84,11 @@ Technical decisions, with the reason and who approved them. Creative decisions b
 - Overview copied exactly from Reina's template, including "your own. Imprint display frame" (the final deck reads "your own Imprint display frame") — flagged, not changed.
 - Context & Challenge keeps the template's pattern of a bold closing line (the HMW question).
 - 2026-11-22: Reina edited the Artful copy directly in Webflow and added bold to the research quote and to Muse / Etch / Imprint. Per Reina, all bolded body text is now semibold: cs-bold = 600, applied to every <strong> in the copy (her new ones had no class, so they rendered at 700).
+
+## 2026-12-10 — Artful copy fixes + research diagram
+- Applied Reina-approved fixes: "doin" typo + run-on in Research para 1 (rewritten as suggested), commas in Research para 2, Conclusion comma, curly apostrophes (team’s, It’s). Overview full stop and Duration still open.
+- Research diagram (Reina: "create a diagram for the research ... the image under the research block"): built as live HTML in Webflow (figure.cs-diagram, rd-* classes) in place of the research placeholder, same 955:627 slot, background #eeeeee (Reina's thumbnail stage gray), Switzer, her VIEW NEXT arrow. Source copy in webflow-snippets/artful-research-diagram.*.
+  - Why not an image/Figma: Switzer is a local font on Reina's machine, so Figma's plugin runtime can't load it, and Fontshare is blocked from the build workspace, so a rendered PNG would use a substitute font. Live HTML uses the site's real Switzer, stays crisp, and is editable in Webflow.
+  - Content (all from project file): focus group / interviews / AARP 64% stat -> desires & fears (Key Takeaways slide) -> four insights -> guiding question.
+  - Open: copy says "nine participants" but the presentation page itemises 6 (focus group) + 2 (couple) = 8. Diagram avoids a total; flagged to Reina.
+  - Not visually verified on live staging (browser bridge unavailable; staging blocks automated fetch). Verified via local render (stand-in font) + Webflow structure/styles.
