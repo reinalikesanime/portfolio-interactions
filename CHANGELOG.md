@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.9.3 — 2026-12-14
+
+- Homepage carousel: hovering a project now centers its thumbnail on the screen (replaces per-row alignment) — Reina.
+- Matched updated FINAL frame: carousel starts at x=674 (left panel 46.81%), row text area 505px with arrows at x=578; descriptions stay 377px wide.
+
 ## v0.9.2 — 2026-12-14
 
 - Homepage carousel alignment per row (Reina): top project lines up with the image top, middle with the image center, bottom with the image bottom, so the whole thumbnail shows beside the highlighted row.
