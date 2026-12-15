@@ -2,7 +2,7 @@
 //
 // The nav column stays fixed beside the content (CSS position: sticky on
 // .cs-nav, top 64px). As the reader scrolls, the title of the section they're
-// in turns semibold and fully opaque; the rest stay regular at 60%. Opacity
+// in turns semibold and fully opaque; the rest stay light at 40%. Opacity
 // fades quickly; the weight swaps at the start of the fade. Clicking a title
 // scrolls to that section (smoothly; instantly with reduced motion), landing
 // it centered on screen if it fits, otherwise with its heading at eye level.
@@ -46,7 +46,7 @@ export default {
       current = index;
       items.forEach((it, i) => {
         const on = i === index;
-        it.link.style.fontWeight = on ? '600' : '400';
+        it.link.style.fontWeight = on ? cfg.activeWeight : cfg.inactiveWeight;
         if (on) it.link.setAttribute('aria-current', 'true');
         else it.link.removeAttribute('aria-current');
         gsap.to(it.link, {

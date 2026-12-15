@@ -113,3 +113,12 @@ Technical decisions, with the reason and who approved them. Creative decisions b
 - 2026-12-14 (later): Reina: "center title has the matching image center, the top title level with the top of the image, the bottom title lines up with the bottom ... so that everything shows when highlighted." Implemented by row position in the list (first = tops, last = bottoms, any in between = centers). Note: on screens shorter than the image (~590px at 1440 wide) the image can't fully show regardless.
 - 2026-12-14 (later): Reina: "when hovering over text, make the corresponding image center on the screen" -> thumbnail vertically centered in the viewport for every row. FINAL frame resized again: carousel x=674 (766.7x518 slides), row container 505px (arrow at 578); description text nodes still 377px wide, kept (so Twitch/WoofWatch still wrap — widening them to 505px would fit on one line; flagged).
 - 2026-12-14 (later): Reina approved widening the homepage descriptions to 505px (work-desc max-width 505). Verified live: all three descriptions on one line, rows back to 120px (431 / 553 / 675), matching the FINAL frame.
+
+## 2026-12-14 — Artful case study reformat
+- Source: Figma 1398:2 (updated). Applied formatting only; kept the site's corrected copy (Figma still has the pre-fix text, e.g. "doin", straight apostrophes) and Reina's semibold phrases (added in Webflow, not in Figma).
+- New top nav replaces the old right-aligned navbar (no REINA PEREZ link in the design). "work" links to the homepage so there's a way back; others still placeholders. Flagged.
+- Sticky page nav top 64 -> 20px (level with the new 20px nav margin, same reasoning as before).
+- Paragraph spacing 24px (one blank line) in all sections; Figma's Conclusion has no blank line between its two paragraphs — kept consistent with the other sections; flagged.
+- Intro image: reused the uploaded homepage Artful asset (same crop and 1.48 ratio; 1503px wide for a 947px slot) because the Designer connection is down; swap for the 2x intro export when it's back.
+- Research diagram stays (Figma Frame 167 is an empty 955x627 slot). Design image still a gray placeholder as in Figma.
+- Removed the Context section's 15.5px Figma-height padding (the text is now longer than that fixed frame).

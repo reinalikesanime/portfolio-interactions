@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.9.4 — 2026-12-14
+
+- Artful case study reformatted to updated Figma 1398:2: lowercase top-left nav (about / work / linkedin / resume), 20px margins, 40px italic title, sentence-case headings and page nav, Switzer Light body with 24px line height, #060606 throughout, Artful photo in the intro image.
+- Page nav: inactive titles now Light at 40% (was Regular at 60%); active stays Semibold at 100%. Sticky position 20px from the top.
+
 ## v0.9.3 — 2026-12-14
 
 - Homepage carousel: hovering a project now centers its thumbnail on the screen (replaces per-row alignment) — Reina.
