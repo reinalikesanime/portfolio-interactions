@@ -102,3 +102,6 @@ Technical decisions, with the reason and who approved them. Creative decisions b
 - Tagline typo: Figma says "Washingion"; built as "Washington" — flagged.
 - Thumbnails exported at 2x from the Figma frames; Twitch/WoofWatch show their start screens (no hover video in the carousel — not in this design).
 - The former homepage modules (hero-intro, arrow-grow, thumb-*) stay in the bundle but have nothing to attach to on the new homepage.
+- 2026-12-14 (later): Reina resized the FINAL frame (now 1440x1022): project titles 24 -> 20px; descriptions + tagline Switzer Light (300); gaps nav->name 191 -> 124px and name->list 149 -> 114px. Applied in Webflow (work-title, work-desc, home-tagline, home-gap-a/-b). Verified live at 1440x1022: ▶, name, tagline, first title and description land on Figma's exact y positions; hover alignment still exact; no errors.
+- FINAL now shows 3 list rows (carousel still 4 slides). Site keeps 4 rows (incl. Tanya Hair & Makeup) until Reina confirms — asked.
+- Twitch/WoofWatch descriptions still wrap to two lines at 377px even in Light.
