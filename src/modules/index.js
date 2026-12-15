@@ -9,6 +9,7 @@ import heroIntro from './hero-intro.js';
 import arrowGrow from './arrow-grow.js';
 import thumbZoom from './thumb-zoom.js';
 import pageNav from './page-nav.js';
+import workCarousel from './work-carousel.js';
 
 export const modules = {
   'project-stack': projectStack,
@@ -19,4 +20,5 @@ export const modules = {
   'arrow-grow': arrowGrow,
   'thumb-zoom': thumbZoom,
   'page-nav': pageNav,
+  'work-carousel': workCarousel,
 };

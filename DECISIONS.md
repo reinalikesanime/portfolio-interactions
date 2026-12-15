@@ -92,3 +92,12 @@ Technical decisions, with the reason and who approved them. Creative decisions b
   - Content (all from project file): focus group / interviews / AARP 64% stat -> desires & fears (Key Takeaways slide) -> four insights -> guiding question.
   - Open: copy says "nine participants" but the presentation page itemises 6 (focus group) + 2 (couple) = 8. Diagram avoids a total; flagged to Reina.
   - Not visually verified on live staging (browser bridge unavailable; staging blocks automated fetch). Verified via local render (stand-in font) + Webflow structure/styles.
+
+## 2026-12-14 — New homepage with works carousel
+- Source: Figma 1483:1039 "FINAL" and 1499:1466 "FINAL (Select Mode)".
+- Reina's answers: list = match the carousel (Artful, Twitch: Redesign, WoofWatch, TH&M; Reina to send TH&M title/description — "Tanya Hair & Makeup" / "Description coming soon." for now); ▶ icon decorative; spin target = "level with the row" (thumbnail top edge = hovered row's top edge, as the Select Mode mock lines up); page = one fixed screen, carousel fills the right side and loops forever.
+- Implementation choices (flag to Reina): drift up at 24px/s; spin takes the shortest way round in 0.9s; drift resumes 0.6s after leaving the list; row highlight fades in 0.2s. Only Artful links (no other case study pages yet); other rows are focusable for keyboard.
+- Vertical spacing: the design needs ~1011px of screen height. On shorter screens the two big gaps (nav->name 191px, name->list 149px) shrink proportionally (CSS clamp with 100vh, min 24px); type sizes and the list itself are unchanged. At >=1011px tall it matches Figma exactly.
+- Tagline typo: Figma says "Washingion"; built as "Washington" — flagged.
+- Thumbnails exported at 2x from the Figma frames; Twitch/WoofWatch show their start screens (no hover video in the carousel — not in this design).
+- The former homepage modules (hero-intro, arrow-grow, thumb-*) stay in the bundle but have nothing to attach to on the new homepage.

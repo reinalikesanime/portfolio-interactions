@@ -53,6 +53,23 @@ export const motion = {
     duration: 0.6, // matches the Artful fade
     ease: 'power2.out',
   },
+  workCarousel: {
+    // Homepage works carousel (Figma "FINAL", 2026-12-14).
+    // Slow drift speed in px per second (content moves up).
+    // PLACEHOLDER: "slow" — exact speed not designed.
+    speed: 24,
+    // Spin to a hovered project. PLACEHOLDER duration/ease.
+    spinDuration: 0.9,
+    spinEase: 'power3.inOut',
+    // 'shortest' = whichever way round is closer; 'forward' = always keep moving up.
+    spinDirection: 'shortest',
+    // After the pointer leaves the list: wait, then ease back up to full drift speed.
+    resumeDelay: 0.6,
+    resumeRamp: 1.2,
+    // Selected row (Figma "Select Mode"): #060606 bar, white title, 60% white text.
+    activeBg: '#060606',
+    rowFade: 0.2,
+  },
   pageNav: {
     // Work-page section nav (approved 2026-11-22). The current section's title
     // turns semibold and fully opaque; the others sit at 60% (from Figma).

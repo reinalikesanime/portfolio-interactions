@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.9.0 — 2026-12-14
+
+- New homepage (Figma "FINAL" + "FINAL (Select Mode)", page 120:2): fixed one-screen layout. Left: nav, ▶ (decorative), name + tagline, works list. Right: slow endless vertical carousel of Artful, Twitch: Redesign, WoofWatch, Tanya Hair & Makeup thumbnails.
+- Hovering (or keyboard-focusing) a project turns its row black (#060606, white title, 60% white text) and spins the carousel so that project's thumbnail top lines up with the row's top. Leaving the list resumes the slow drift.
+- New module: work-carousel (motion.workCarousel: speed 24px/s, spin 0.9s power3.inOut, shortest way round, resume after 0.6s with a 1.2s ramp — all placeholders).
+- Old homepage (hero, arrows, 2x2 grid) removed; kept as a draft backup page "Home (previous, Dec 2026 backup)" (/home-previous, not published).
+
 ## v0.8.2 — 2026-11-22
 
 - Fix: page nav clicks were also handled by Webflow's built-in anchor scrolling, which pulled sections to the top of the screen (and could highlight the wrong title). Webflow's handler is now blocked for page nav links.
