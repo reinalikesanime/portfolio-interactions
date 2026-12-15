@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.9.2 — 2026-12-14
+
+- Homepage carousel alignment per row (Reina): top project lines up with the image top, middle with the image center, bottom with the image bottom, so the whole thumbnail shows beside the highlighted row.
+
 ## v0.9.1 — 2026-12-14
 
 - Homepage carousel: hovering a project now centers its thumbnail alongside the highlighted row (was top-aligned) — Reina.

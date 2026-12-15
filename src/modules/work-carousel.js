@@ -2,9 +2,12 @@
 //
 // The right column is a slow, endless vertical carousel of project thumbnails.
 // Hovering (or keyboard-focusing) a project in the list on the left turns its
-// row black and spins the carousel so that project's thumbnail is centered
-// alongside the highlighted row (Reina, 2026-12-14: changed from top-aligned
-// to centered). Leaving the list lets the slow drift pick up again from there.
+// row black and spins the carousel to that project's thumbnail, lined up with
+// the highlighted row so the whole image shows (Reina, 2026-12-14):
+//   first row  -> row top    = image top
+//   last row   -> row bottom = image bottom
+//   rows between -> row center = image center
+// Leaving the list lets the slow drift pick up again from there.
 //
 // Webflow markup:
 //   .work-list  > .work-row[data-work="artful"] (one per project)
@@ -85,10 +88,15 @@ export default {
       const i = keys.indexOf(row.dataset.work);
       if (i < 0) return;
       measure();
-      // Thumbnail i's center should sit at the row's center (relative to the carousel).
+      // Where thumbnail i's top should land (relative to the carousel).
       const rb = row.getBoundingClientRect();
-      const rowCenter = rb.top + rb.height / 2 - carousel.getBoundingClientRect().top;
-      const want = wrap(i * slideH + slideH / 2 - rowCenter);
+      const top0 = carousel.getBoundingClientRect().top;
+      const r = rows.indexOf(row);
+      let landTop;
+      if (r === 0) landTop = rb.top - top0;                                   // tops level
+      else if (r === rows.length - 1) landTop = rb.bottom - top0 - slideH;    // bottoms level
+      else landTop = rb.top + rb.height / 2 - top0 - slideH / 2;              // centers level
+      const want = wrap(i * slideH - landTop);
       const cur = wrap(state.y);
       let delta = want - cur;
       if (cfg.spinDirection === 'forward') delta = wrap(delta);
