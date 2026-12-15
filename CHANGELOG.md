@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.9.6 — 2026-12-15
+
+- Homepage: hovering a project title now also animates its carousel thumbnail like the old grid hovers (Reina): subtle 1.04 zoom (0.6s), Artful crossfades to the cat-drawing image (0.6s), Twitch / WoofWatch play their screen recordings over the phone screen from the start and loop. Leaving resets.
+
 ## v0.9.5 — 2026-12-15
 
 - Homepage (Figma "FINAL" + "FINAL (Selection)"): ▶ and row arrows removed; each project has a 493px #d9d9d9 divider line under it; selected row = #060606 bar from 30px above the title down to the line, white title, #d9d9d9 description (line blends into the bar). Name moved to y=239 with 14px to the tagline. Carousel interactions unchanged.

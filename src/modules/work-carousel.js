@@ -6,6 +6,13 @@
 // on the screen (Reina, 2026-12-14; replaces the earlier per-row alignment).
 // Leaving the list lets the slow drift pick up again from there.
 //
+// The selected project's thumbnail also animates the way the old homepage
+// thumbnails did on hover (Reina, 2026-12-15): a subtle zoom, plus
+//   - Artful: crossfade to the hover image (.work-slide-hover)
+//   - Twitch / WoofWatch: the screen recording (.work-slide-video) plays over
+//     the phone screen from the start, looping; hidden until it's playing so
+//     the still always shows first. Leaving resets everything.
+//
 // Webflow markup:
 //   .work-list  > .work-row[data-work="artful"] (one per project)
 //                   .work-title, .work-desc, .work-line (divider under the row)
@@ -76,10 +83,59 @@ export default {
     };
     rows.forEach((r) => paint(r, false, true));
 
+    // ---- Thumbnail effects for the selected project ----
+    const fade = motion.thumbFade;
+    const zoom = motion.thumbZoom;
+    const slidesFor = (key) => Array.from(track.querySelectorAll(`.work-slide[data-work="${key}"]`));
+    const setFx = (key, on, finalY) => {
+      const vh = carousel.getBoundingClientRect().height;
+      slidesFor(key).forEach((slide) => {
+        const kids = Array.from(slide.children);
+        // Zoom every layer around the slide's centre so the video stays on the phone.
+        if (!reduce) {
+          const cx = slide.offsetWidth / 2;
+          const cy = slide.offsetHeight / 2;
+          kids.forEach((el) => {
+            gsap.to(el, {
+              scale: on ? zoom.scale : 1,
+              transformOrigin: `${cx - el.offsetLeft}px ${cy - el.offsetTop}px`,
+              duration: zoom.duration,
+              ease: zoom.ease,
+              overwrite: 'auto',
+            });
+          });
+        }
+        const hover = slide.querySelector('.work-slide-hover');
+        if (hover) gsap.to(hover, { autoAlpha: on ? 1 : 0, duration: reduce ? 0 : fade.duration, ease: fade.ease, overwrite: 'auto' });
+        const video = slide.querySelector('.work-slide-video');
+        if (video) {
+          if (on) {
+            // Only the copy that ends up on screen plays.
+            const top = slide.offsetTop - (finalY == null ? wrap(state.y) : finalY);
+            if (top > vh || top + slideH < 0) return;
+            video.muted = true;
+            if (!video._fxBound) {
+              video.addEventListener('playing', () => { if (video._fxOn) video.style.opacity = '1'; });
+              video._fxBound = true;
+            }
+            video._fxOn = true;
+            try { video.currentTime = 0; } catch (e) { /* not loaded yet */ }
+            const p = video.play();
+            if (p && p.catch) p.catch(() => {});
+          } else {
+            video._fxOn = false;
+            video.pause();
+            video.style.opacity = '0';
+            try { video.currentTime = 0; } catch (e) { /* not loaded yet */ }
+          }
+        }
+      });
+    };
+
     let activeRow = null;
     const select = (row) => {
       if (activeRow === row) return;
-      if (activeRow) paint(activeRow, false);
+      if (activeRow) { paint(activeRow, false); setFx(activeRow.dataset.work, false); }
       activeRow = row;
       paint(row, true);
       if (resumeCall) { resumeCall.kill(); resumeCall = null; }
@@ -105,9 +161,10 @@ export default {
         onComplete: () => { spinning = null; },
       });
       state.speed = 0;
+      setFx(row.dataset.work, true, wrap(cur + delta));
     };
     const release = () => {
-      if (activeRow) { paint(activeRow, false); activeRow = null; }
+      if (activeRow) { paint(activeRow, false); setFx(activeRow.dataset.work, false); activeRow = null; }
       if (reduce) return;
       if (resumeCall) resumeCall.kill();
       resumeCall = gsap.delayedCall(cfg.resumeDelay, () => {
