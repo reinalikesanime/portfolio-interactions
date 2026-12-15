@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.9.7 — 2026-12-15
+
+- Homepage: while a project is selected, the other rows (titles, descriptions, lines) blur slightly, per Figma "FINAL (Selection)" layer blur 4 (CSS blur 2px, 0.3s). Clears when leaving the list.
+
 ## v0.9.6 — 2026-12-15
 
 - Homepage: hovering a project title now also animates its carousel thumbnail like the old grid hovers (Reina): subtle 1.04 zoom (0.6s), Artful crossfades to the cat-drawing image (0.6s), Twitch / WoofWatch play their screen recordings over the phone screen from the start and loop. Leaving resets.

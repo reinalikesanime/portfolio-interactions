@@ -72,6 +72,10 @@ export const motion = {
     activeDesc: '#d9d9d9',
     // Divider line under each row (hidden into the bar when selected).
     lineColor: '#d9d9d9',
+    // Unselected rows blur while one is selected (Figma layer blur 4, which
+    // matches CSS blur(2px) — Figma's radius is about twice the CSS value).
+    otherBlur: 2,
+    blurDuration: 0.3, // PLACEHOLDER: not specified in design
     rowFade: 0.2,
     // Resting row colors (Figma FINAL, updated 2026-12-14): titles #060606,
     // descriptions + arrows at 40%.

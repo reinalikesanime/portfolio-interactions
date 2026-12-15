@@ -132,12 +132,26 @@ export default {
       });
     };
 
+    // Other rows soften while one is selected (Figma "FINAL (Selection)":
+    // layer blur 4 on the unselected rows).
+    const blurOthers = (active) => {
+      rows.forEach((r) => {
+        gsap.to(r, {
+          filter: `blur(${active && r !== active ? cfg.otherBlur : 0}px)`,
+          duration: reduce ? 0 : cfg.blurDuration,
+          ease: 'power2.out',
+          overwrite: false,
+        });
+      });
+    };
+
     let activeRow = null;
     const select = (row) => {
       if (activeRow === row) return;
       if (activeRow) { paint(activeRow, false); setFx(activeRow.dataset.work, false); }
       activeRow = row;
       paint(row, true);
+      blurOthers(row);
       if (resumeCall) { resumeCall.kill(); resumeCall = null; }
 
       const i = keys.indexOf(row.dataset.work);
@@ -165,6 +179,7 @@ export default {
     };
     const release = () => {
       if (activeRow) { paint(activeRow, false); setFx(activeRow.dataset.work, false); activeRow = null; }
+      blurOthers(null);
       if (reduce) return;
       if (resumeCall) resumeCall.kill();
       resumeCall = gsap.delayedCall(cfg.resumeDelay, () => {
