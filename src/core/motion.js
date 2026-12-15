@@ -66,8 +66,12 @@ export const motion = {
     // After the pointer leaves the list: wait, then ease back up to full drift speed.
     resumeDelay: 0.6,
     resumeRamp: 1.2,
-    // Selected row (Figma "Select Mode"): #060606 bar, white title, 60% white text.
+    // Selected row (Figma "FINAL (Selection)", 2026-12-15): #060606 bar from
+    // 30px above the title down to the divider line, white title, #d9d9d9 text.
     activeBg: '#060606',
+    activeDesc: '#d9d9d9',
+    // Divider line under each row (hidden into the bar when selected).
+    lineColor: '#d9d9d9',
     rowFade: 0.2,
     // Resting row colors (Figma FINAL, updated 2026-12-14): titles #060606,
     // descriptions + arrows at 40%.

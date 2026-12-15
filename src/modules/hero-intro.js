@@ -20,8 +20,13 @@ export default {
     const root = document.documentElement;
     const isWork = hero.matches('.cs-main');
     const text = hero.querySelector(isWork ? '.cs-title-block' : '.hero-content');
-    const cue = hero.querySelector(isWork ? '.cs-body' : '.hero-arrows');
-    const targets = [text, cue].filter(Boolean);
+    // Work pages (2026-12-15 layout): the title now sits inside .cs-body beside
+    // the content, so "the rest" is the page nav + content column.
+    const cueEls = isWork
+      ? Array.from(hero.querySelectorAll('.cs-nav, .cs-content'))
+      : [hero.querySelector('.hero-arrows')].filter(Boolean);
+    const cue = cueEls.length ? cueEls : null;
+    const targets = [text, ...cueEls].filter(Boolean);
     if (!targets.length) {
       root.classList.remove('js-intro');
       return;

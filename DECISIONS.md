@@ -123,3 +123,8 @@ Technical decisions, with the reason and who approved them. Creative decisions b
 - Research diagram stays (Figma Frame 167 is an empty 955x627 slot). Design image still a gray placeholder as in Figma.
 - Removed the Context section's 15.5px Figma-height padding (the text is now longer than that fixed frame).
 - 2026-12-14 (later): Homepage FINAL updated to match the case study style: lowercase nav (about / work / linkedin / resume) and name "reina perez" at 40px Redaction; name->tagline gap 24px; tagline->list gap 129px. Figma's name box is 31px tall with 40px type (auto line height 48px overflows it), so the name uses line-height 48px with margin-bottom -17px to keep Figma's positions (tagline at y=281). Verified live at 1440x1022: name 226, tagline 281, list 431 — all match.
+
+## 2026-12-15 — Formatting round (FINAL, FINAL (Selection), CASE STUDY)
+- Reina: "keep interactions intact but update formatting". FINAL is now 1525:128; the former FINAL (1483:1039) is renamed "FINAL (Selection)" and shows the hover state.
+- Homepage: removed ▶ and arrows; rows = 30px top padding, title/description, 32px, 1px #d9d9d9 line (493px); rows 21px apart (texts at 460/602/744 like Figma). Gaps 198px (nav->name) and 108px (tagline->first bar). Selected: bar #060606, title #fff, description #d9d9d9, line #060606.
+- Case study: new .cs-aside column (309px, stretches full height so the page nav can stay sticky) holding the title block and the page nav 186px below it; .cs-body gap 144px; cs-main padding 212/20/20/20. Title block width auto, subtitle nowrap (Figma's title frame is 973px wide and overlaps the gap). hero-intro cue for work pages = .cs-nav + .cs-content; head CSS hides those instead of .cs-body.

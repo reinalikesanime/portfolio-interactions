@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.9.5 — 2026-12-15
+
+- Homepage (Figma "FINAL" + "FINAL (Selection)"): ▶ and row arrows removed; each project has a 493px #d9d9d9 divider line under it; selected row = #060606 bar from 30px above the title down to the line, white title, #d9d9d9 description (line blends into the bar). Name moved to y=239 with 14px to the tagline. Carousel interactions unchanged.
+- Artful case study (Figma CASE STUDY): title now sits in a left column beside the intro image (both start at y=212), page nav below it (sticky); content column 947px with 20px right margin; subtitle at 40%. Fade-in now title first, then page nav + content.
+
 ## v0.9.4 — 2026-12-14
 
 - Artful case study reformatted to updated Figma 1398:2: lowercase top-left nav (about / work / linkedin / resume), 20px margins, 40px italic title, sentence-case headings and page nav, Switzer Light body with 24px line height, #060606 throughout, Artful photo in the intro image.

@@ -8,7 +8,7 @@
 //
 // Webflow markup:
 //   .work-list  > .work-row[data-work="artful"] (one per project)
-//                   .work-title, .work-desc, .work-arrow (svg, stroke=currentColor)
+//                   .work-title, .work-desc, .work-line (divider under the row)
 //   .work-carousel > .work-track > .work-slide[data-work="artful"] (same keys)
 // The script clones the slides so the loop has no gap.
 //
@@ -68,7 +68,9 @@ export default {
       const d = instant || reduce ? 0 : cfg.rowFade;
       gsap.to(row, { backgroundColor: on ? cfg.activeBg : 'rgba(6,6,6,0)', color: on ? '#ffffff' : cfg.ink, duration: d, overwrite: 'auto' });
       const desc = row.querySelector('.work-desc');
-      if (desc) gsap.to(desc, { color: on ? 'rgba(255,255,255,0.6)' : `rgba(6,6,6,${cfg.mutedOpacity})`, duration: d, overwrite: 'auto' });
+      if (desc) gsap.to(desc, { color: on ? cfg.activeDesc : `rgba(6,6,6,${cfg.mutedOpacity})`, duration: d, overwrite: 'auto' });
+      const line = row.querySelector('.work-line');
+      if (line) gsap.to(line, { backgroundColor: on ? cfg.activeBg : cfg.lineColor, duration: d, overwrite: 'auto' });
       const arrow = row.querySelector('.work-arrow');
       if (arrow) gsap.to(arrow, { opacity: on ? 0.6 : cfg.mutedOpacity, duration: d, overwrite: 'auto' });
     };
