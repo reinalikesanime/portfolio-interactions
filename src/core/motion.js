@@ -69,6 +69,10 @@ export const motion = {
     // Selected row (Figma "Select Mode"): #060606 bar, white title, 60% white text.
     activeBg: '#060606',
     rowFade: 0.2,
+    // Resting row colors (Figma FINAL, updated 2026-12-14): titles #060606,
+    // descriptions + arrows at 40%.
+    ink: '#060606',
+    mutedOpacity: 0.4,
   },
   pageNav: {
     // Work-page section nav (approved 2026-11-22). The current section's title

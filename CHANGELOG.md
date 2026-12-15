@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.9.1 — 2026-12-14
+
+- Homepage carousel: hovering a project now centers its thumbnail alongside the highlighted row (was top-aligned) — Reina.
+- Tanya Hair & Makeup removed from the list and carousel (three projects for now) — Reina.
+- Matched updated FINAL frame: left panel 568px (39.44%), 20/21px margins, nav at top 20px, gaps 149px / 145px, name + titles #060606, descriptions/tagline/arrows at 40%.
+
 ## v0.9.0 — 2026-12-14
 
 - New homepage (Figma "FINAL" + "FINAL (Select Mode)", page 120:2): fixed one-screen layout. Left: nav, ▶ (decorative), name + tagline, works list. Right: slow endless vertical carousel of Artful, Twitch: Redesign, WoofWatch, Tanya Hair & Makeup thumbnails.

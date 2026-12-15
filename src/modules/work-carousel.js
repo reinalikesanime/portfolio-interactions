@@ -2,9 +2,9 @@
 //
 // The right column is a slow, endless vertical carousel of project thumbnails.
 // Hovering (or keyboard-focusing) a project in the list on the left turns its
-// row black and spins the carousel so that project's thumbnail lines up with
-// the row (Reina: "level with the row" = thumbnail top edge at the row's top
-// edge). Leaving the list lets the slow drift pick up again from there.
+// row black and spins the carousel so that project's thumbnail is centered
+// alongside the highlighted row (Reina, 2026-12-14: changed from top-aligned
+// to centered). Leaving the list lets the slow drift pick up again from there.
 //
 // Webflow markup:
 //   .work-list  > .work-row[data-work="artful"] (one per project)
@@ -66,11 +66,11 @@ export default {
     const rows = Array.from(document.querySelectorAll('.work-row'));
     const paint = (row, on, instant) => {
       const d = instant || reduce ? 0 : cfg.rowFade;
-      gsap.to(row, { backgroundColor: on ? cfg.activeBg : 'rgba(6,6,6,0)', color: on ? '#ffffff' : '#000000', duration: d, overwrite: 'auto' });
+      gsap.to(row, { backgroundColor: on ? cfg.activeBg : 'rgba(6,6,6,0)', color: on ? '#ffffff' : cfg.ink, duration: d, overwrite: 'auto' });
       const desc = row.querySelector('.work-desc');
-      if (desc) gsap.to(desc, { color: on ? 'rgba(255,255,255,0.6)' : 'rgba(6,6,6,0.3)', duration: d, overwrite: 'auto' });
+      if (desc) gsap.to(desc, { color: on ? 'rgba(255,255,255,0.6)' : `rgba(6,6,6,${cfg.mutedOpacity})`, duration: d, overwrite: 'auto' });
       const arrow = row.querySelector('.work-arrow');
-      if (arrow) gsap.to(arrow, { opacity: on ? 0.6 : 0.3, duration: d, overwrite: 'auto' });
+      if (arrow) gsap.to(arrow, { opacity: on ? 0.6 : cfg.mutedOpacity, duration: d, overwrite: 'auto' });
     };
     rows.forEach((r) => paint(r, false, true));
 
@@ -85,9 +85,10 @@ export default {
       const i = keys.indexOf(row.dataset.work);
       if (i < 0) return;
       measure();
-      // Thumbnail i's top should sit at the row's top (relative to the carousel).
-      const rowTop = row.getBoundingClientRect().top - carousel.getBoundingClientRect().top;
-      const want = wrap(i * slideH - rowTop);
+      // Thumbnail i's center should sit at the row's center (relative to the carousel).
+      const rb = row.getBoundingClientRect();
+      const rowCenter = rb.top + rb.height / 2 - carousel.getBoundingClientRect().top;
+      const want = wrap(i * slideH + slideH / 2 - rowCenter);
       const cur = wrap(state.y);
       let delta = want - cur;
       if (cfg.spinDirection === 'forward') delta = wrap(delta);

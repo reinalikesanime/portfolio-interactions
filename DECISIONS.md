@@ -105,3 +105,8 @@ Technical decisions, with the reason and who approved them. Creative decisions b
 - 2026-12-14 (later): Reina resized the FINAL frame (now 1440x1022): project titles 24 -> 20px; descriptions + tagline Switzer Light (300); gaps nav->name 191 -> 124px and name->list 149 -> 114px. Applied in Webflow (work-title, work-desc, home-tagline, home-gap-a/-b). Verified live at 1440x1022: ▶, name, tagline, first title and description land on Figma's exact y positions; hover alignment still exact; no errors.
 - FINAL now shows 3 list rows (carousel still 4 slides). Site keeps 4 rows (incl. Tanya Hair & Makeup) until Reina confirms — asked.
 - Twitch/WoofWatch descriptions still wrap to two lines at 377px even in Light.
+
+## 2026-12-14 — Homepage round 3
+- Reina: remove Tanya Hair & Makeup ("only focus on 3 projects for now"); on hover, center the thumbnail alongside the highlighted row instead of lining up tops. Implemented: thumbnail center = row center.
+- Matched FINAL 1483:1039 changes: carousel starts at x=568 (872px wide), margins 20/21px, nav top 20px, gaps 149/145px, #060606 ink, 40% muted text and arrows, WoofWatch slide background #f8f8f8.
+- Export note: slides below y=1022 are clipped by the FINAL frame, so Figma exports of Twitch/WoofWatch came back cut off or blank. Exported from temporary clones outside the frame ("TEMP export — … (safe to delete)"), deleted after upload.
