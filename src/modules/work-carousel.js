@@ -6,12 +6,16 @@
 // on the screen (Reina, 2026-12-14; replaces the earlier per-row alignment).
 // Leaving the list lets the slow drift pick up again from there.
 //
+// Project videos (.work-slide-video) autoplay, muted and looping, from the
+// moment the page loads (Reina, 2026-12-16). Only copies that are on screen
+// actually play, to keep the page light.
+//
 // The selected project's thumbnail also animates the way the old homepage
 // thumbnails did on hover (Reina, 2026-12-15): a subtle zoom, plus
 //   - Artful: crossfade to the hover image (.work-slide-hover)
-//   - Twitch / WoofWatch: the screen recording (.work-slide-video) plays over
-//     the phone screen from the start, looping; hidden until it's playing so
-//     the still always shows first. Leaving resets everything.
+//   - projects with a video: it keeps playing, while every other project's
+//     video pauses and every other thumbnail darkens slightly
+//     (Reina, 2026-12-16). Leaving the list resumes and un-darkens them all.
 //
 // Webflow markup:
 //   .work-list  > .work-row[data-work="artful"] (one per project)
@@ -87,8 +91,7 @@ export default {
     const fade = motion.thumbFade;
     const zoom = motion.thumbZoom;
     const slidesFor = (key) => Array.from(track.querySelectorAll(`.work-slide[data-work="${key}"]`));
-    const setFx = (key, on, finalY) => {
-      const vh = carousel.getBoundingClientRect().height;
+    const setFx = (key, on) => {
       slidesFor(key).forEach((slide) => {
         const kids = Array.from(slide.children);
         // Zoom every layer around the slide's centre so the video stays on the phone.
@@ -107,28 +110,52 @@ export default {
         }
         const hover = slide.querySelector('.work-slide-hover');
         if (hover) gsap.to(hover, { autoAlpha: on ? 1 : 0, duration: reduce ? 0 : fade.duration, ease: fade.ease, overwrite: 'auto' });
-        const video = slide.querySelector('.work-slide-video');
-        if (video) {
-          if (on) {
-            // Only the copy that ends up on screen plays.
-            const top = slide.offsetTop - (finalY == null ? wrap(state.y) : finalY);
-            if (top > vh || top + slideH < 0) return;
-            video.muted = true;
-            if (!video._fxBound) {
-              video.addEventListener('playing', () => { if (video._fxOn) video.style.opacity = '1'; });
-              video._fxBound = true;
-            }
-            video._fxOn = true;
-            try { video.currentTime = 0; } catch (e) { /* not loaded yet */ }
-            const p = video.play();
-            if (p && p.catch) p.catch(() => {});
-          } else {
-            video._fxOn = false;
-            video.pause();
-            video.style.opacity = '0';
-            try { video.currentTime = 0; } catch (e) { /* not loaded yet */ }
-          }
-        }
+      });
+    };
+
+    // ---- Videos: autoplay on screen; while a project is selected only its
+    // video plays and the other thumbnails darken ----
+    const videos = Array.from(track.querySelectorAll('.work-slide-video'));
+    const onScreen = new Set();
+    let activeKey = null;
+    const keyOf = (el) => el.closest('.work-slide').dataset.work;
+    const syncVideo = (v) => {
+      const want = onScreen.has(v) && (activeKey ? keyOf(v) === activeKey : !reduce);
+      if (want) {
+        if (v.paused) { const p = v.play(); if (p && p.catch) p.catch(() => {}); }
+      } else if (!v.paused) {
+        v.pause();
+      }
+    };
+    const syncVideos = () => videos.forEach(syncVideo);
+    videos.forEach((v) => {
+      v.muted = true;
+      v.loop = true;
+      v.playsInline = true;
+      v.setAttribute('muted', '');
+      v.removeAttribute('autoplay');
+      // Shown once it is actually playing, so the still underneath shows first.
+      v.addEventListener('playing', () => { v.style.opacity = '1'; });
+    });
+    if (videos.length) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) onScreen.add(e.target); else onScreen.delete(e.target);
+          syncVideo(e.target);
+        });
+      }, { root: null, rootMargin: '50px 0px' });
+      videos.forEach((v) => io.observe(v));
+    }
+
+    const allSlides = Array.from(track.querySelectorAll('.work-slide'));
+    const darkenOthers = (key) => {
+      allSlides.forEach((slide) => {
+        gsap.to(slide, {
+          filter: `brightness(${key && slide.dataset.work !== key ? cfg.otherBrightness : 1})`,
+          duration: reduce ? 0 : cfg.darkenDuration,
+          ease: 'power2.out',
+          overwrite: false,
+        });
       });
     };
 
@@ -152,6 +179,9 @@ export default {
       activeRow = row;
       paint(row, true);
       blurOthers(row);
+      activeKey = row.dataset.work;
+      darkenOthers(activeKey);
+      syncVideos();
       if (resumeCall) { resumeCall.kill(); resumeCall = null; }
 
       const i = keys.indexOf(row.dataset.work);
@@ -175,11 +205,14 @@ export default {
         onComplete: () => { spinning = null; },
       });
       state.speed = 0;
-      setFx(row.dataset.work, true, wrap(cur + delta));
+      setFx(row.dataset.work, true);
     };
     const release = () => {
       if (activeRow) { paint(activeRow, false); setFx(activeRow.dataset.work, false); activeRow = null; }
       blurOthers(null);
+      activeKey = null;
+      darkenOthers(null);
+      syncVideos();
       if (reduce) return;
       if (resumeCall) resumeCall.kill();
       resumeCall = gsap.delayedCall(cfg.resumeDelay, () => {

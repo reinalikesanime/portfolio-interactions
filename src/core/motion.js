@@ -76,6 +76,11 @@ export const motion = {
     // matches CSS blur(2px) — Figma's radius is about twice the CSS value).
     otherBlur: 2,
     blurDuration: 0.3, // PLACEHOLDER: not specified in design
+    // While a project is selected, the other thumbnails darken slightly
+    // (Reina, 2026-12-16: "pause and slightly darken"). CSS brightness:
+    // 1 = unchanged, 0.75 = 25% darker. PLACEHOLDER amount and timing.
+    otherBrightness: 0.75,
+    darkenDuration: 0.3,
     rowFade: 0.2,
     // Resting row colors (Figma FINAL, updated 2026-12-14): titles #060606,
     // descriptions + arrows at 40%.

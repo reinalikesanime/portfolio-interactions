@@ -10,6 +10,7 @@ import arrowGrow from './arrow-grow.js';
 import thumbZoom from './thumb-zoom.js';
 import pageNav from './page-nav.js';
 import workCarousel from './work-carousel.js';
+import sketchShuffle from './sketch-shuffle.js';
 
 export const modules = {
   'project-stack': projectStack,
@@ -21,4 +22,5 @@ export const modules = {
   'thumb-zoom': thumbZoom,
   'page-nav': pageNav,
   'work-carousel': workCarousel,
+  'sketch-shuffle': sketchShuffle,
 };
