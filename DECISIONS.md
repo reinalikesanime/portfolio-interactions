@@ -155,3 +155,6 @@ Technical decisions, with the reason and who approved them. Creative decisions b
 - Spacing scale (replaces Figma's mixed 64/32/20/18/16/8): 96 between sections; 48 between subsections; 24 between blocks inside a subsection (paragraphs, lists, figures, table, video series); 12 heading → its text and image → its caption; 8 between list items. Figures and the findings table moved inside the subsection they belong to so they group with their text. Combo cs-sections-64 renamed cs-sections-96.
 - Hierarchy: captions get their own style (Light 14/20 at 60% ink) so they read as secondary to body text (16/24). Headings unchanged (section: Semibold 20 ink; subsection: Semibold 20 at 30%).
 - Not changed (flag): body text runs the full 927px column (~120+ characters a line, above the usual 60–80); same as Artful and the Figma layout.
+
+## 2026-12-16 — Fix: case study videos didn't autoplay on reload
+- Cause: Webflow drops `muted`/`loop` from custom <video> markup when publishing; unmuted autoplay is blocked without prior interaction. Fix in code (autoplay-video module) rather than markup, since re-adding the attributes in Webflow doesn't survive publishing. Off-screen videos pause (resume when scrolled back), same as the homepage carousel.

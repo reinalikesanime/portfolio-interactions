@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.10.1 (fix: case study videos on reload)
+
+- Webflow strips `muted` and `loop` from custom <video> elements on publish. Browsers only autoplay muted videos on a fresh load, so the Still Browsing videos stayed still on reload and only played after arriving from the homepage (a click counts as interaction). New autoplay-video module (.sb-video) sets muted/loop/playsinline from script and plays each video while on screen (paused off screen). Homepage videos were unaffected (the carousel already did this).
+- Verified live: plain reload with no user interaction, hero plays; the three final-design videos play when scrolled to.
+
 ## v0.10.0 (Still Browsing: homepage slot, autoplay carousel, case study page)
 
 - Homepage: second project is now "Still Browsing?" (A Netflix Redesign for Progressive Browsing.), replacing Twitch; the row links to /still-browsing. Slide shows the Netflix TV still from FINAL (1525:128); its video goes in once Reina sends the file.
