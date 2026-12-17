@@ -11,6 +11,7 @@ import thumbZoom from './thumb-zoom.js';
 import pageNav from './page-nav.js';
 import workCarousel from './work-carousel.js';
 import sketchShuffle from './sketch-shuffle.js';
+import autoplayVideo from './autoplay-video.js';
 
 export const modules = {
   'project-stack': projectStack,
@@ -23,4 +24,5 @@ export const modules = {
   'page-nav': pageNav,
   'work-carousel': workCarousel,
   'sketch-shuffle': sketchShuffle,
+  'autoplay-video': autoplayVideo,
 };
