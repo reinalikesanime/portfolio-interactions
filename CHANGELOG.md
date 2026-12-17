@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.10.0 (Still Browsing: homepage slot, autoplay carousel, case study page)
+
+- Homepage: second project is now "Still Browsing?" (A Netflix Redesign for Progressive Browsing.), replacing Twitch; the row links to /still-browsing. Slide shows the Netflix TV still from FINAL (1525:128); its video goes in once Reina sends the file.
+- work-carousel: project videos autoplay (muted, looping) from page load; only on-screen copies play. Hovering a title keeps that project's video playing (no restart) while every other video pauses and every other thumbnail darkens to brightness 0.75 (0.3s). Leaving the list resumes and un-darkens them. Artful crossfade, zoom, spin and row blur unchanged.
+- New page /still-browsing (Figma 1398:2), duplicated from the Artful template: intro (Our Team / My Role / Duration, Overview), Context & Challenge, Research (methods, tabling photo, synthesis, assumed-vs-found table), Design (principles, draggable sketches, decision, whiteboards, iterations, three final-design video slots), Conclusion, VIEW NEXT: MEDIPAL.
+- New sketch-shuffle module (.sk-board): drag any sketch; the one held comes to the top and stays; cards can't leave the frame. Mouse, pen and touch. Tested locally and live (dragged past the corner: stops flush at 947x641).
+- Site head: Switzer weight 500 added (the page uses Medium).
+- Tested: local headless (autoplay, hover pause/darken, no restart, release resume; drag/bounds/z-order) and live on webflow.io at 1440 (rows 460/602/744, hover states, drag bounds, 23 images load, no broken images).
+
 ## v0.9.7 — 2026-12-15
 
 - Homepage: while a project is selected, the other rows (titles, descriptions, lines) blur slightly, per Figma "FINAL (Selection)" layer blur 4 (CSS blur 2px, 0.3s). Clears when leaving the list.
