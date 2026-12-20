@@ -158,3 +158,11 @@ Technical decisions, with the reason and who approved them. Creative decisions b
 
 ## 2026-12-16 — Fix: case study videos didn't autoplay on reload
 - Cause: Webflow drops `muted`/`loop` from custom <video> markup when publishing; unmuted autoplay is blocked without prior interaction. Fix in code (autoplay-video module) rather than markup, since re-adding the attributes in Webflow doesn't survive publishing. Off-screen videos pause (resume when scrolled back), same as the homepage carousel.
+
+## 2026-12-20 — Artful: text-only, Still Browsing formatting
+- Reina: "update my Artful to be similar to the Still Browsing one and take out image placeholders and the diagram … have it be only text."
+- Removed: intro photo (asset artful-intro.jpeg kept in the library for later), the live research diagram (figure.cs-diagram; source still in webflow-snippets/artful-research-diagram.*), and the gray Design placeholder. Page has no images or figures now.
+- Applied the Still Browsing system with the same classes: content at x=493, 927 wide (cs-body-164); 96 between sections (cs-sections-96); heading → text 12, paragraphs 24 (sb-sub / cs-copy); intro facts as columns (My Role 137 | Duration 230, gap 40) with Overview full width below (sb-intro, 48). Section ids unchanged, so the page nav still works.
+- Typography: Duration "April 2025—June 2025" → en dash range "April 2025–June 2025"; Overview typo "your own. Imprint" → "your own Imprint"; text-wrap: pretty via page head CSS; spaces moved outside bold phrases (Webflow drops spaces at the edge of <strong>).
+- Bold stays Semibold 600 (cs-bold) per Reina's earlier Artful request; Still Browsing uses Medium 500 per its Figma.
+- Not verified in a browser this time: the desktop browser link wasn't connected and the workspace can't reach webflow.io; checked the element tree in Webflow instead (structure, classes, no images/figures).
